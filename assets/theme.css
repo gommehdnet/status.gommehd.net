@@ -133,6 +133,10 @@ img[alt$=" logo"] {
   line-height: 2rem;
   font-weight: 700;
 }
+/* 24px between a section heading and its content, as on gommehd.net. */
+#root > div > div:has(> .text-xl:not(h2)) {
+  gap: 1.5rem;
+}
 #root .text-xl:not(h2)::before {
   content: "";
   width: 0.25rem;
@@ -240,6 +244,13 @@ a:focus-visible {
   height: 3.75rem;
   margin: 0;
   border-radius: 0.5rem;
+  /* Where the status message goes. */
+  background:
+    linear-gradient(
+        color-mix(in oklab, var(--muted), var(--foreground) 12%) 0 0
+      )
+      16px 50% / 15rem 18px no-repeat,
+    var(--muted);
 }
 .bg-card > div:last-child:has(> .animate-pulse)::before,
 .bg-card > div:last-child:has(> .animate-pulse)::after,
