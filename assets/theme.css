@@ -1,0 +1,327 @@
+/*
+ * Styles to match www.gommehd.net. Colours are set by `theme` in
+ * issue-status.config.ts; this file covers fonts, shapes, badges, states
+ * and the logo. Selectors target issue-status 0.3's markup, so check them
+ * when upgrading.
+ */
+@import "@fontsource/ubuntu/latin-400.css";
+@import "@fontsource/ubuntu/latin-500.css";
+@import "@fontsource/ubuntu/latin-700.css";
+@import "@fontsource/arvo/latin-700.css";
+
+:root {
+  /* gommehd.net's brand green, for decoration only (too light for text). */
+  --brand: #7db43b;
+  /* Links: gommehd.net's --link in light mode, its primary green in dark. */
+  --link: #4b701b;
+  /* Component rows and their hover. */
+  --row: #f0f1f4;
+  --row-hover: #e4e7ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #7db43b;
+    --row: #383c42;
+    --row-hover: #41464d;
+  }
+
+  /* The white logo on dark backgrounds. */
+  img[alt$=" logo"] {
+    content: url("./logo-dark.png");
+  }
+}
+
+body {
+  font-family: Ubuntu, -apple-system, sans-serif;
+}
+
+/* Header: the logo at its full 356×75 size, shrinking on narrow phones. */
+img[alt$=" logo"] {
+  width: min(356px, 100%);
+  height: auto;
+}
+
+/* No gap for the active incidents list when there are none. */
+#root > div > div:empty {
+  display: none;
+}
+
+/* Cards and rows: gommehd.net's 10px radius and 20px padding. */
+.bg-card {
+  border-radius: 0.625rem;
+}
+.bg-card.p-4 {
+  padding: 1.25rem;
+}
+.bg-card .rounded-xs {
+  border-radius: 0.5rem;
+}
+.bg-card .bg-background {
+  gap: 0.75rem;
+  background-color: var(--row);
+  transition: background-color 0.15s;
+}
+
+/* Expandable rows. */
+.bg-card .cursor-pointer:hover {
+  background-color: var(--row-hover);
+}
+.bg-card .cursor-pointer svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.25rem;
+  align-self: center;
+  transition: color 0.15s;
+}
+/* Subcomponent names line up with their parent's name, after the chevron. */
+.bg-card .ml-4 {
+  margin-left: 1.5rem;
+}
+.bg-card .cursor-pointer:hover svg {
+  color: var(--brand);
+}
+
+/* Overall status bar: white Arvo capitals on the status colour, like the
+   site's green buttons. */
+.bg-card > .text-background {
+  color: #fff;
+}
+.bg-card > .text-background h2 {
+  font-family: Arvo, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Badges: solid, 14px semibold with a 10px radius, like the site's badges. */
+.rounded-full.text-xs.font-semibold {
+  border-radius: 0.625rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.text-operational.bg-operational\/15 {
+  background-color: var(--operational);
+}
+.text-degraded.bg-degraded\/15 {
+  background-color: var(--degraded);
+}
+.text-partial-outage.bg-partial-outage\/15 {
+  background-color: var(--partial-outage);
+}
+.text-major-outage.bg-major-outage\/15 {
+  background-color: var(--major-outage);
+}
+.text-unknown.bg-unknown\/15 {
+  background-color: var(--unknown);
+}
+.text-maintenance.bg-maintenance\/15 {
+  background-color: var(--maintenance);
+}
+.rounded-full.text-xs.font-semibold[class*="/15"] {
+  color: #fff;
+}
+
+/* "Past incidents": the site's section heading, with its green bar. */
+#root .text-xl:not(h2) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+/* 24px between a section heading and its content, as on gommehd.net. */
+#root > div > div:has(> .text-xl:not(h2)) {
+  gap: 1.5rem;
+}
+#root .text-xl:not(h2)::before {
+  content: "";
+  width: 0.25rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+}
+
+/* Incidents: a straight 4px bar on active ones (red) and maintenance (blue),
+   clipped by the card's corners; none once they're closed. */
+.bg-card.border-l-8 {
+  position: relative;
+  overflow: hidden;
+  border-left-width: 0;
+}
+.border-major-outage\/40::before,
+.border-maintenance\/40::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background-color: var(--major-outage);
+}
+.border-maintenance\/40::before {
+  background-color: var(--maintenance);
+}
+/* Titles like the site's card titles. */
+.bg-card.border-l-8 > .font-bold {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+/* Incident text at the site's body size and line height. */
+.prose {
+  --tw-prose-links: var(--link);
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+.prose :where(p, ul, ol) {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose :where(li) {
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* Links, as in the gommehd.net footer. */
+#root a.text-xs,
+.imprint a {
+  color: var(--link);
+  opacity: 1;
+}
+#root a.text-xs:hover,
+.imprint a:hover {
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Imprint link, added in issue-status.config.ts, on the "Powered by" line. */
+.imprint {
+  max-width: 600px;
+  margin: -3rem auto 0;
+  padding: 0 1rem 2rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.imprint a {
+  text-decoration: none;
+}
+
+/*
+ * Loading placeholders: the same size, spacing and count as the loaded page,
+ * with grey shapes where the text and badges go. The ::before and ::after
+ * add the rows and incidents issue-status doesn't draw. Badge shapes are
+ * SVGs so they can have the badges' rounded corners; their fill is --muted.
+ */
+:root {
+  --pill-row: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='28'%3E%3Crect width='104' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+  --pill-incident: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Crect width='112' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+  --pill-incident-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28'%3E%3Crect width='96' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pill-row: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='28'%3E%3Crect width='104' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+    --pill-incident: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Crect width='112' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+    --pill-incident-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28'%3E%3Crect width='96' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+  }
+}
+.bg-card > div:has(> .animate-pulse) {
+  padding: 0;
+}
+.bg-card > div:first-child > .animate-pulse {
+  height: 3.75rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  /* Where the status message goes. */
+  background:
+    linear-gradient(
+        color-mix(in oklab, var(--muted), var(--foreground) 12%) 0 0
+      )
+      16px 50% / 15rem 18px no-repeat,
+    var(--muted);
+}
+.bg-card > div:last-child:has(> .animate-pulse)::before,
+.bg-card > div:last-child:has(> .animate-pulse)::after,
+.bg-card > div:last-child > .animate-pulse {
+  --line: linear-gradient(var(--muted) 0 0) no-repeat;
+  content: "";
+  height: 2.75rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  background:
+    var(--line) 16px 50% / 7rem 12px,
+    var(--pill-row) calc(100% - 16px) 50% / 104px 28px no-repeat,
+    var(--row);
+  animation: var(--animate-pulse);
+}
+
+/* Incident placeholders: date, badge, title and four lines of text
+   (seven on phones), like a typical maintenance notice. */
+div:has(> .animate-pulse.h-\[84px\])::before,
+div:has(> .animate-pulse.h-\[84px\])::after,
+.animate-pulse.h-\[84px\] {
+  --line: linear-gradient(var(--muted) 0 0) no-repeat;
+  content: "";
+  height: 208px;
+  margin: 0;
+  border-radius: 0.625rem;
+  background:
+    var(--line) 20px 27px / 9rem 14px,
+    var(--pill-incident) calc(100% - 20px) 20px / 112px 28px no-repeat,
+    var(--line) 20px 57px / 15rem 18px,
+    var(--line) 20px 91px / calc(100% - 40px) 12px,
+    var(--line) 20px 117px / calc(100% - 60px) 12px,
+    var(--line) 20px 143px / calc(100% - 40px) 12px,
+    var(--line) 20px 169px / 40% 12px,
+    var(--card);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  animation: var(--animate-pulse);
+}
+
+@media (max-width: 30rem) {
+  /* Long German badges need a little less room next to names on phones. */
+  .rounded-full.text-xs.font-semibold {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Keep the status message on one line, like the placeholder. */
+  .bg-card > .text-background h2 {
+    font-size: 1.0625rem;
+    line-height: 1.75rem;
+    letter-spacing: 0;
+  }
+
+  div:has(> .animate-pulse.h-\[84px\])::before,
+  div:has(> .animate-pulse.h-\[84px\])::after,
+  .animate-pulse.h-\[84px\] {
+    height: 286px;
+    background:
+      var(--line) 20px 27px / 8rem 14px,
+      var(--pill-incident-sm) calc(100% - 20px) 20px / 96px 28px no-repeat,
+      var(--line) 20px 57px / 12rem 18px,
+      var(--line) 20px 91px / calc(100% - 40px) 12px,
+      var(--line) 20px 117px / calc(100% - 60px) 12px,
+      var(--line) 20px 143px / calc(100% - 40px) 12px,
+      var(--line) 20px 169px / calc(100% - 80px) 12px,
+      var(--line) 20px 195px / calc(100% - 40px) 12px,
+      var(--line) 20px 221px / calc(100% - 60px) 12px,
+      var(--line) 20px 247px / 40% 12px,
+      var(--card);
+  }
+}
