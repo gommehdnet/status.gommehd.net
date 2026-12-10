@@ -1,6 +1,101 @@
+/*
+ * Styles to match www.gommehd.net. Colours are set by `theme` in
+ * issue-status.config.ts; this file covers fonts, shapes and the logo.
+ * Selectors target issue-status 0.3's markup, so check them when upgrading.
+ */
+@import "@fontsource/ubuntu/latin-400.css";
+@import "@fontsource/ubuntu/latin-500.css";
+@import "@fontsource/ubuntu/latin-700.css";
+@import "@fontsource/arvo/latin-700.css";
+
+body {
+  font-family: Ubuntu, -apple-system, sans-serif;
+}
+
 /* Swap in the white logo on dark backgrounds. */
 @media (prefers-color-scheme: dark) {
   img[alt$=" logo"] {
     content: url("./logo-dark.png");
+  }
+}
+
+/* No gap for the active incidents list when there are none. */
+#root > div > div:empty {
+  display: none;
+}
+
+/* Cards: rounded like the gommehd.net panels, with their border colour. */
+.bg-card {
+  --edge: 1px solid color-mix(in oklab, var(--muted) 70%, transparent);
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.bg-card:not(.border-l-8) {
+  border: var(--edge);
+}
+
+/* Component rows and the overall status bar. */
+.bg-card .rounded-xs {
+  border-radius: 0.5rem;
+}
+
+/* Headings in Arvo, uppercase, as on gommehd.net. */
+.bg-card h2,
+#root .text-xl:not(h2) {
+  font-family: Arvo, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .text-xl:not(h2) {
+  font-size: 1.125rem;
+}
+
+/* Incidents keep their coloured left edge. */
+.bg-card.border-l-8 {
+  border-top: var(--edge);
+  border-right: var(--edge);
+  border-bottom: var(--edge);
+  border-left-width: 6px;
+}
+
+/* Loading placeholders the same size as what replaces them. */
+.bg-card > div:has(> .animate-pulse) {
+  padding: 0;
+}
+.bg-card .animate-pulse {
+  margin-bottom: 0;
+  border-radius: 0.5rem;
+}
+.bg-card > div:first-child > .animate-pulse {
+  height: 3.75rem; /* status bar */
+}
+.bg-card > div:last-child > .animate-pulse {
+  height: 2.5rem; /* component row */
+}
+.animate-pulse.h-\[84px\] {
+  margin-bottom: 0;
+}
+
+/* Imprint link, added in issue-status.config.ts, on the "Powered by" line. */
+.imprint {
+  max-width: 600px;
+  margin: -3rem auto 0;
+  padding: 0 1rem 2rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.imprint a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+.imprint a:hover {
+  opacity: 0.9;
+}
+@media (max-width: 30rem) {
+  .imprint {
+    margin-top: -1.5rem;
+    text-align: right;
   }
 }
