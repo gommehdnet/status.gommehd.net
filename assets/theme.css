@@ -47,9 +47,12 @@ img[alt$=" logo"] {
   display: none;
 }
 
-/* Cards and rows: gommehd.net's 10px radius. */
+/* Cards and rows: gommehd.net's 10px radius and 20px padding. */
 .bg-card {
   border-radius: 0.625rem;
+}
+.bg-card.p-4 {
+  padding: 1.25rem;
 }
 .bg-card .rounded-xs {
   border-radius: 0.5rem;
@@ -69,6 +72,10 @@ img[alt$=" logo"] {
   margin-right: 0.25rem;
   align-self: center;
   transition: color 0.15s;
+}
+/* Subcomponent names line up with their parent's name, after the chevron. */
+.bg-card .ml-4 {
+  margin-left: 1.5rem;
 }
 .bg-card .cursor-pointer:hover svg {
   color: var(--brand);
@@ -134,23 +141,28 @@ img[alt$=" logo"] {
   background-color: var(--brand);
 }
 
-/* Incidents: a solid edge for active ones (red) and maintenance (blue),
-   none once they're closed. */
+/* Incidents: a straight 4px bar on active ones (red) and maintenance (blue),
+   clipped by the card's corners; none once they're closed. */
 .bg-card.border-l-8 {
-  border-left-width: 4px;
-}
-.bg-card.border-l-8.border-muted {
+  position: relative;
+  overflow: hidden;
   border-left-width: 0;
 }
-.border-major-outage\/40 {
-  border-left-color: var(--major-outage);
+.border-major-outage\/40::before,
+.border-maintenance\/40::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background-color: var(--major-outage);
 }
-.border-maintenance\/40 {
-  border-left-color: var(--maintenance);
+.border-maintenance\/40::before {
+  background-color: var(--maintenance);
 }
+/* Titles like the site's card titles. */
 .bg-card.border-l-8 > .font-bold {
-  font-size: 1.125rem;
-  line-height: 1.625rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 /* Incident text at the site's body size and line height. */
@@ -205,9 +217,22 @@ a:focus-visible {
 
 /*
  * Loading placeholders: the same size, spacing and count as the loaded page,
- * with grey bars where the text and badges go. The ::before and ::after
- * add the rows and incidents issue-status doesn't draw.
+ * with grey shapes where the text and badges go. The ::before and ::after
+ * add the rows and incidents issue-status doesn't draw. Badge shapes are
+ * SVGs so they can have the badges' rounded corners; their fill is --muted.
  */
+:root {
+  --pill-row: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='28'%3E%3Crect width='104' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+  --pill-incident: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Crect width='112' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+  --pill-incident-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28'%3E%3Crect width='96' height='28' rx='10' fill='%23e0e0e0'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pill-row: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='28'%3E%3Crect width='104' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+    --pill-incident: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='28'%3E%3Crect width='112' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+    --pill-incident-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28'%3E%3Crect width='96' height='28' rx='10' fill='%2341464d'/%3E%3C/svg%3E");
+  }
+}
 .bg-card > div:has(> .animate-pulse) {
   padding: 0;
 }
@@ -219,35 +244,36 @@ a:focus-visible {
 .bg-card > div:last-child:has(> .animate-pulse)::before,
 .bg-card > div:last-child:has(> .animate-pulse)::after,
 .bg-card > div:last-child > .animate-pulse {
+  --line: linear-gradient(var(--muted) 0 0) no-repeat;
   content: "";
   height: 2.75rem;
   margin: 0;
   border-radius: 0.5rem;
   background:
-    linear-gradient(var(--muted) 0 0) 1rem 50% / 7rem 0.75rem no-repeat,
-    linear-gradient(var(--muted) 0 0) calc(100% - 1rem) 50% / 6.5rem 1.75rem
-      no-repeat,
+    var(--line) 16px 50% / 7rem 12px,
+    var(--pill-row) calc(100% - 16px) 50% / 104px 28px no-repeat,
     var(--row);
   animation: var(--animate-pulse);
 }
+
 /* Incident placeholders: date, badge, title and four lines of text
-   (six on phones), like a typical maintenance notice. */
+   (seven on phones), like a typical maintenance notice. */
 div:has(> .animate-pulse.h-\[84px\])::before,
 div:has(> .animate-pulse.h-\[84px\])::after,
 .animate-pulse.h-\[84px\] {
   --line: linear-gradient(var(--muted) 0 0) no-repeat;
   content: "";
-  height: 198px;
+  height: 208px;
   margin: 0;
   border-radius: 0.625rem;
   background:
-    var(--line) 16px 19px / 9rem 14px,
-    var(--line) calc(100% - 16px) 16px / 7rem 28px,
-    var(--line) 16px 53px / 14rem 18px,
-    var(--line) 16px 85px / calc(100% - 32px) 12px,
-    var(--line) 16px 111px / calc(100% - 48px) 12px,
-    var(--line) 16px 137px / calc(100% - 32px) 12px,
-    var(--line) 16px 163px / 40% 12px,
+    var(--line) 20px 27px / 9rem 14px,
+    var(--pill-incident) calc(100% - 20px) 20px / 112px 28px no-repeat,
+    var(--line) 20px 57px / 15rem 18px,
+    var(--line) 20px 91px / calc(100% - 40px) 12px,
+    var(--line) 20px 117px / calc(100% - 60px) 12px,
+    var(--line) 20px 143px / calc(100% - 40px) 12px,
+    var(--line) 20px 169px / 40% 12px,
     var(--card);
   box-shadow:
     0 4px 6px -1px rgb(0 0 0 / 0.1),
@@ -266,17 +292,18 @@ div:has(> .animate-pulse.h-\[84px\])::after,
   div:has(> .animate-pulse.h-\[84px\])::before,
   div:has(> .animate-pulse.h-\[84px\])::after,
   .animate-pulse.h-\[84px\] {
-    height: 250px;
+    height: 286px;
     background:
-      var(--line) 16px 19px / 9rem 14px,
-      var(--line) calc(100% - 16px) 16px / 6rem 28px,
-      var(--line) 16px 53px / 12rem 18px,
-      var(--line) 16px 85px / calc(100% - 32px) 12px,
-      var(--line) 16px 111px / calc(100% - 48px) 12px,
-      var(--line) 16px 137px / calc(100% - 32px) 12px,
-      var(--line) 16px 163px / calc(100% - 64px) 12px,
-      var(--line) 16px 189px / calc(100% - 32px) 12px,
-      var(--line) 16px 215px / 40% 12px,
+      var(--line) 20px 27px / 8rem 14px,
+      var(--pill-incident-sm) calc(100% - 20px) 20px / 96px 28px no-repeat,
+      var(--line) 20px 57px / 12rem 18px,
+      var(--line) 20px 91px / calc(100% - 40px) 12px,
+      var(--line) 20px 117px / calc(100% - 60px) 12px,
+      var(--line) 20px 143px / calc(100% - 40px) 12px,
+      var(--line) 20px 169px / calc(100% - 80px) 12px,
+      var(--line) 20px 195px / calc(100% - 40px) 12px,
+      var(--line) 20px 221px / calc(100% - 60px) 12px,
+      var(--line) 20px 247px / 40% 12px,
       var(--card);
   }
 }
