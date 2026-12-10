@@ -39,12 +39,24 @@ const withSubcomponents = (provider: Provider): Provider => ({
   },
 });
 
+// All at least 4.5:1 against white text.
+const statusColours = {
+  operational: "#4b701b",
+  degraded: "#a16207",
+  partialOutage: "#c2410c",
+  majorOutage: "#b91c1c",
+  unknown: "#64748b",
+  maintenance: "#1d4ed8",
+};
+
 export default defineConfig({
   name: "GommeHD.net Network Status",
   description: "GommeHD.net Minecraft server network status page",
   logo: "./assets/logo.png",
   favicon: "./assets/favicon.png",
   // Colours from www.gommehd.net. Fonts, shapes and the dark logo are in theme.css.
+  // Status colours are the same in both modes: they're backgrounds for white
+  // text (status bar and badges), like the site's green buttons and badges.
   theme: {
     light: {
       background: "#f0f1f4",
@@ -52,12 +64,7 @@ export default defineConfig({
       card: "#ffffff",
       muted: "#e0e0e0",
       mutedForeground: "#62748e",
-      operational: "#4b701b",
-      degraded: "#a36100",
-      partialOutage: "#c2410c",
-      majorOutage: "#cc0505",
-      unknown: "#62748e",
-      maintenance: "#193cb8",
+      ...statusColours,
     },
     dark: {
       background: "#2d3238",
@@ -65,12 +72,7 @@ export default defineConfig({
       card: "#32373e",
       muted: "#41464d",
       mutedForeground: "#90a1b9",
-      operational: "#8dc154",
-      degraded: "#ffd236",
-      partialOutage: "#ffb96d",
-      majorOutage: "#ff7b7b",
-      unknown: "#90a1b9",
-      maintenance: "#90c5ff",
+      ...statusColours,
     },
   },
   css: "./assets/theme.css",
@@ -84,7 +86,7 @@ export default defineConfig({
   vite: {
     plugins: [
       // issue-status has no footer links, so add the imprint link to the HTML.
-      // assets/theme.css puts it next to "Powered by Issue Status".
+      // assets/theme.css puts it on the same line as "Powered by Issue Status".
       {
         name: "gommehd-imprint",
         transformIndexHtml: () => [
@@ -96,7 +98,7 @@ export default defineConfig({
           },
           {
             tag: "script",
-            children: `if (/^de\\b/i.test(navigator.language)) document.querySelector(".imprint a").textContent = "Impressum & Datenschutzerklärung";`,
+            children: `if (/^de\\b/i.test(navigator.language)) document.querySelector(".imprint a").textContent = "Impressum & Datenschutz";`,
             injectTo: "body",
           },
         ],

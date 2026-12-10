@@ -1,22 +1,45 @@
 /*
  * Styles to match www.gommehd.net. Colours are set by `theme` in
- * issue-status.config.ts; this file covers fonts, shapes and the logo.
- * Selectors target issue-status 0.3's markup, so check them when upgrading.
+ * issue-status.config.ts; this file covers fonts, shapes, badges, states
+ * and the logo. Selectors target issue-status 0.3's markup, so check them
+ * when upgrading.
  */
 @import "@fontsource/ubuntu/latin-400.css";
 @import "@fontsource/ubuntu/latin-500.css";
 @import "@fontsource/ubuntu/latin-700.css";
 @import "@fontsource/arvo/latin-700.css";
 
+:root {
+  /* gommehd.net's brand green, for decoration only (too light for text). */
+  --brand: #7db43b;
+  /* Links: gommehd.net's --link in light mode, its primary green in dark. */
+  --link: #4b701b;
+  /* Component rows and their hover. */
+  --row: #f0f1f4;
+  --row-hover: #e4e7ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --link: #7db43b;
+    --row: #383c42;
+    --row-hover: #41464d;
+  }
+
+  /* The white logo on dark backgrounds. */
+  img[alt$=" logo"] {
+    content: url("./logo-dark.png");
+  }
+}
+
 body {
   font-family: Ubuntu, -apple-system, sans-serif;
 }
 
-/* Swap in the white logo on dark backgrounds. */
-@media (prefers-color-scheme: dark) {
-  img[alt$=" logo"] {
-    content: url("./logo-dark.png");
-  }
+/* Header: the logo at the height of gommehd.net's header logo. */
+img[alt$=" logo"] {
+  height: 3.125rem;
+  width: auto;
 }
 
 /* No gap for the active incidents list when there are none. */
@@ -24,57 +47,148 @@ body {
   display: none;
 }
 
-/* Cards: rounded like the gommehd.net panels, with their border colour. */
+/* Cards and rows: gommehd.net's 10px radius. */
 .bg-card {
-  --edge: 1px solid color-mix(in oklab, var(--muted) 70%, transparent);
   border-radius: 0.625rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
-.bg-card:not(.border-l-8) {
-  border: var(--edge);
-}
-
-/* Component rows and the overall status bar. */
 .bg-card .rounded-xs {
   border-radius: 0.5rem;
 }
+.bg-card .bg-background {
+  background-color: var(--row);
+  transition: background-color 0.15s;
+}
 
-/* Headings in Arvo, uppercase, as on gommehd.net. */
-.bg-card h2,
-#root .text-xl:not(h2) {
+/* Expandable rows. */
+.bg-card .cursor-pointer:hover {
+  background-color: var(--row-hover);
+}
+.bg-card .cursor-pointer svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.25rem;
+  align-self: center;
+  transition: color 0.15s;
+}
+.bg-card .cursor-pointer:hover svg {
+  color: var(--brand);
+}
+
+/* Overall status bar: white Arvo capitals on the status colour, like the
+   site's green buttons. */
+.bg-card > .text-background {
+  color: #fff;
+}
+.bg-card > .text-background h2 {
   font-family: Arvo, serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.025em;
 }
+
+/* Badges: solid, 14px semibold with a 10px radius, like the site's badges. */
+.rounded-full.text-xs.font-semibold {
+  border-radius: 0.625rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.text-operational.bg-operational\/15 {
+  background-color: var(--operational);
+}
+.text-degraded.bg-degraded\/15 {
+  background-color: var(--degraded);
+}
+.text-partial-outage.bg-partial-outage\/15 {
+  background-color: var(--partial-outage);
+}
+.text-major-outage.bg-major-outage\/15 {
+  background-color: var(--major-outage);
+}
+.text-unknown.bg-unknown\/15 {
+  background-color: var(--unknown);
+}
+.text-maintenance.bg-maintenance\/15 {
+  background-color: var(--maintenance);
+}
+.rounded-full.text-xs.font-semibold[class*="/15"] {
+  color: #fff;
+}
+
+/* "Past incidents": the site's section heading, with its green bar. */
 #root .text-xl:not(h2) {
-  font-size: 1.125rem;
-}
-
-/* Incidents keep their coloured left edge. */
-.bg-card.border-l-8 {
-  border-top: var(--edge);
-  border-right: var(--edge);
-  border-bottom: var(--edge);
-  border-left-width: 6px;
-}
-
-/* Loading placeholders the same size as what replaces them. */
-.bg-card > div:has(> .animate-pulse) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   padding: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
 }
-.bg-card .animate-pulse {
+#root .text-xl:not(h2)::before {
+  content: "";
+  width: 0.25rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+}
+
+/* Incidents: a solid edge for active ones (red) and maintenance (blue),
+   none once they're closed. */
+.bg-card.border-l-8 {
+  border-left-width: 4px;
+}
+.bg-card.border-l-8.border-muted {
+  border-left-width: 0;
+}
+.border-major-outage\/40 {
+  border-left-color: var(--major-outage);
+}
+.border-maintenance\/40 {
+  border-left-color: var(--maintenance);
+}
+.bg-card.border-l-8 > .font-bold {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+/* Incident text at the site's body size and line height. */
+.prose {
+  --tw-prose-links: var(--link);
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+.prose :where(p, ul, ol) {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose :where(li) {
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
   margin-bottom: 0;
-  border-radius: 0.5rem;
 }
-.bg-card > div:first-child > .animate-pulse {
-  height: 3.75rem; /* status bar */
+
+/* Links, as in the gommehd.net footer. */
+#root a.text-xs,
+.imprint a {
+  color: var(--link);
+  opacity: 1;
 }
-.bg-card > div:last-child > .animate-pulse {
-  height: 2.5rem; /* component row */
+#root a.text-xs:hover,
+.imprint a:hover {
+  text-decoration: underline;
 }
-.animate-pulse.h-\[84px\] {
-  margin-bottom: 0;
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
 }
 
 /* Imprint link, added in issue-status.config.ts, on the "Powered by" line. */
@@ -86,16 +200,83 @@ body {
   line-height: 1rem;
 }
 .imprint a {
-  color: var(--muted-foreground);
   text-decoration: none;
-  transition: opacity 0.3s;
 }
-.imprint a:hover {
-  opacity: 0.9;
+
+/*
+ * Loading placeholders: the same size, spacing and count as the loaded page,
+ * with grey bars where the text and badges go. The ::before and ::after
+ * add the rows and incidents issue-status doesn't draw.
+ */
+.bg-card > div:has(> .animate-pulse) {
+  padding: 0;
 }
+.bg-card > div:first-child > .animate-pulse {
+  height: 3.75rem;
+  margin: 0;
+  border-radius: 0.5rem;
+}
+.bg-card > div:last-child:has(> .animate-pulse)::before,
+.bg-card > div:last-child:has(> .animate-pulse)::after,
+.bg-card > div:last-child > .animate-pulse {
+  content: "";
+  height: 2.75rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(var(--muted) 0 0) 1rem 50% / 7rem 0.75rem no-repeat,
+    linear-gradient(var(--muted) 0 0) calc(100% - 1rem) 50% / 6.5rem 1.75rem
+      no-repeat,
+    var(--row);
+  animation: var(--animate-pulse);
+}
+/* Incident placeholders: date, badge, title and four lines of text
+   (six on phones), like a typical maintenance notice. */
+div:has(> .animate-pulse.h-\[84px\])::before,
+div:has(> .animate-pulse.h-\[84px\])::after,
+.animate-pulse.h-\[84px\] {
+  --line: linear-gradient(var(--muted) 0 0) no-repeat;
+  content: "";
+  height: 198px;
+  margin: 0;
+  border-radius: 0.625rem;
+  background:
+    var(--line) 16px 19px / 9rem 14px,
+    var(--line) calc(100% - 16px) 16px / 7rem 28px,
+    var(--line) 16px 53px / 14rem 18px,
+    var(--line) 16px 85px / calc(100% - 32px) 12px,
+    var(--line) 16px 111px / calc(100% - 48px) 12px,
+    var(--line) 16px 137px / calc(100% - 32px) 12px,
+    var(--line) 16px 163px / 40% 12px,
+    var(--card);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  animation: var(--animate-pulse);
+}
+
 @media (max-width: 30rem) {
-  .imprint {
-    margin-top: -1.5rem;
-    text-align: right;
+  /* Keep the status message on one line, like the placeholder. */
+  .bg-card > .text-background h2 {
+    font-size: 1.0625rem;
+    line-height: 1.75rem;
+    letter-spacing: 0;
+  }
+
+  div:has(> .animate-pulse.h-\[84px\])::before,
+  div:has(> .animate-pulse.h-\[84px\])::after,
+  .animate-pulse.h-\[84px\] {
+    height: 250px;
+    background:
+      var(--line) 16px 19px / 9rem 14px,
+      var(--line) calc(100% - 16px) 16px / 6rem 28px,
+      var(--line) 16px 53px / 12rem 18px,
+      var(--line) 16px 85px / calc(100% - 32px) 12px,
+      var(--line) 16px 111px / calc(100% - 48px) 12px,
+      var(--line) 16px 137px / calc(100% - 32px) 12px,
+      var(--line) 16px 163px / calc(100% - 64px) 12px,
+      var(--line) 16px 189px / calc(100% - 32px) 12px,
+      var(--line) 16px 215px / 40% 12px,
+      var(--card);
   }
 }
