@@ -2,7 +2,7 @@
 name: Maintenance
 about: Ankündigung von Wartungsarbeiten
 title: "[Wartungsarbeiten] {}"
-labels: incident, issue status
+labels: incident, issue status, maintenance
 assignees: ''
 
 ---

@@ -1,0 +1,6 @@
+/* Swap in the white logo on dark backgrounds. */
+@media (prefers-color-scheme: dark) {
+  img[alt$=" logo"] {
+    content: url("./logo-dark.png");
+  }
+}
