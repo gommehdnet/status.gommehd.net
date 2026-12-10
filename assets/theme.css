@@ -36,10 +36,10 @@ body {
   font-family: Ubuntu, -apple-system, sans-serif;
 }
 
-/* Header: the logo at the height of gommehd.net's header logo. */
+/* Header: the logo at its full 356×75 size, shrinking on narrow phones. */
 img[alt$=" logo"] {
-  height: 3.125rem;
-  width: auto;
+  width: min(356px, 100%);
+  height: auto;
 }
 
 /* No gap for the active incidents list when there are none. */
