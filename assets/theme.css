@@ -58,6 +58,7 @@ img[alt$=" logo"] {
   border-radius: 0.5rem;
 }
 .bg-card .bg-background {
+  gap: 0.75rem;
   background-color: var(--row);
   transition: background-color 0.15s;
 }
@@ -293,6 +294,12 @@ div:has(> .animate-pulse.h-\[84px\])::after,
 }
 
 @media (max-width: 30rem) {
+  /* Long German badges need a little less room next to names on phones. */
+  .rounded-full.text-xs.font-semibold {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+  }
+
   /* Keep the status message on one line, like the placeholder. */
   .bg-card > .text-background h2 {
     font-size: 1.0625rem;
